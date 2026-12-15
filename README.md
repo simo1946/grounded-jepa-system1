@@ -30,7 +30,7 @@ world model does not help.
 Python 3.10+ (tested with 3.13), Linux, MuJoCo rendering through EGL.
 
 ```bash
-pip install -e .                 # installs hybrid_wm and its dependencies (stable-worldmodel 0.1.1, OGBench 1.2.1)
+pip install -e .                 # installs hybrid_wm and its dependencies (stable-worldmodel at git commit 21446f1, OGBench 1.2.1)
 export MUJOCO_GL=egl
 export STABLEWM_HOME=$PWD/bench/lewm_suite/swm_home    # data, checkpoints, caches and results go here
 ```

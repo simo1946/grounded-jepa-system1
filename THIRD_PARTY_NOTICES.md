@@ -13,13 +13,17 @@
 
 | Package | Use | Licence |
 |---|---|---|
-| [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel) 0.1.1 | LeWM model, environments, data collection, CEM planner, evaluation | MIT |
+| [stable-worldmodel](https://github.com/galilai-group/stable-worldmodel) git commit 21446f1 (reports version 0.1.1) | LeWM model, environments, data collection, CEM planner, evaluation | MIT |
 | [le-wm](https://github.com/lucas-maes/le-wm) | LeWM evaluation protocol and hyperparameters (`config/eval`), followed, not copied | MIT |
 | [GC-IDM authors' code](https://github.com/hdnndh/Latent-Geometry-Beyond-Search-Amortizing-Planning-in-World-Models), commit 48c45b1 | The official GC-IDM (`train_idm.py`), cloned separately and called unmodified by `bench/lewm_suite/official_gcidm.py`; not copied or redistributed | CC BY-NC 4.0 |
 | [OGBench](https://github.com/seohongpark/ogbench) 1.2.1 | Cube manipulation environment | MIT |
 | stable-pretraining 0.1.8 | ViT encoder construction | MIT |
 | MuJoCo 3.15 | physics simulator | Apache-2.0 |
 | PyTorch, gymnasium, NumPy, SciPy, h5py | numerics | BSD / MIT |
+| shapely, pymunk, opencv-python-headless | imported by stable-worldmodel at start-up | BSD / MIT / Apache-2.0 |
+| pygame | imported by stable-worldmodel at start-up (its 2-D environments); not used by our code | LGPL-2.1, used unmodified as a separately installed library |
 | mamba-ssm (optional, GPU) | official Mamba-3 kernels | Apache-2.0 |
+
+stable-worldmodel is installed without its `[env]` extra, which would pull ale-py (GPL-2.0).
 
 All other code in this repository is by the author and released under the MIT licence (`LICENSE`).

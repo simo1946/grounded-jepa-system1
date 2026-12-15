@@ -7,7 +7,13 @@ name = "hybrid-wm"
 version = "0.1.0"
 description = "Code for: Grounded JEPA World Models for Fast System-1 Control"
 requires-python = ">=3.10"
-dependencies = ["torch>=2.3", "numpy", "scipy", "h5py", "stable-worldmodel==0.1.1", "ogbench==1.2.1", "nbformat"]
+dependencies = ["torch>=2.3", "numpy", "scipy", "h5py", "ogbench==1.2.1", "nbformat",
+                # The git commit every reported run used (the notebooks install the same one). The PyPI release
+                # "0.1.1" is an older snapshot with the same version number: it lacks stable_worldmodel.planning
+                # (CEM planner) and does not record the reset frame. Its [env] extra is not used (it pulls ale-py, GPL).
+                "stable-worldmodel @ git+https://github.com/galilai-group/stable-worldmodel@21446f1ede6d5284e981bd7b47f432b994e6d812",
+                # imported by stable-worldmodel at start-up
+                "pygame", "pymunk", "shapely", "opencv-python-headless"]
 
 [project.optional-dependencies]
 gpu = ["mamba-ssm"]
